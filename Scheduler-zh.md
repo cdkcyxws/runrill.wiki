@@ -2,7 +2,7 @@
 
 # Scheduler
 
-Runrill `0.1.0rc2` · Python API
+Runrill `0.1.0` · Python API
 
 Scheduler 按固定间隔或 UTC cron 周期投递任务，由 [Worker](https://github.com/cdkcyxws/runrill/wiki/Worker-zh) 执行。一次性延迟投递可使用 `EnqueueOptions.delay` 或 `EnqueueOptions.run_at`，只需运行 Worker，无需额外启动周期调度器。
 

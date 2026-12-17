@@ -2,7 +2,7 @@
 
 # Worker
 
-Runrill `0.1.0rc2` · Python API
+Runrill `0.1.0` · Python API
 
 A worker executes registered async tasks for one application queue. It also promotes delayed jobs and retries, renews active leases and recovers unfinished work. One-off delays need a running worker. For recurring submissions, also run a [Scheduler](https://github.com/cdkcyxws/runrill/wiki/Scheduler).
 

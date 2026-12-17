@@ -48,4 +48,4 @@ A missing or expired job raises `JobNotFound` on access. A waiting deadline does
 
 `await app.redrive(job_id, *, idempotency_key) → Job[Any]` requires a failed parent, a fresh nonempty key and a locally registered task. The new submission carries the parent ID and original payload. The parent stays failed. Repeating the same request returns the same child while both the failed parent and the redrive key are retained. Runrill reads the parent first. Once it expires, redrive raises `JobNotFound` even if the key still exists.
 
-[Retries and recovery](https://github.com/cdkcyxws/runrill/wiki/Advanced) · [Exceptions](https://github.com/cdkcyxws/runrill/wiki/Errors) · [Source](https://github.com/cdkcyxws/runrill/blob/v0.1.0rc2/src/runrill/_app.py)
+[Retries and recovery](https://github.com/cdkcyxws/runrill/wiki/Advanced) · [Exceptions](https://github.com/cdkcyxws/runrill/wiki/Errors) · [Source](https://github.com/cdkcyxws/runrill/blob/v0.1.0/src/runrill/_app.py)

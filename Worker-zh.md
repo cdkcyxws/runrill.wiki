@@ -2,7 +2,7 @@
 
 # Worker
 
-Runrill `0.1.0rc2` · Python API
+Runrill `0.1.0` · Python API
 
 Worker 在一个应用队列中执行已注册的异步任务，还负责将到期的延迟任务和重试任务放回就绪队列、为运行中的任务续租、回收未完成的工作。一次性延迟任务只需运行 Worker。需要周期投递时，还要运行 [Scheduler](https://github.com/cdkcyxws/runrill/wiki/Scheduler-zh)。
 

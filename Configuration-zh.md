@@ -45,4 +45,4 @@
 - `await app.aclose() → None` 回收自建连接。`async with app` 进入时启动，退出时关闭。应先停止消费者和调度循环。不要跨进程复用已连接的客户端。
 - `app.route` 提供 `namespace`、`queue` 和 `partitions`。其辅助方法 `prefix(partition)` 返回键前缀、`new_id(key=None)` 生成新编号、`parse(job_id)` 返回分区号，反映内部路由。生成编号并不会投递任务。操作队列请看 [注册与投递](https://github.com/cdkcyxws/runrill/wiki/Tasks-zh) 和 [任务状态与进度](https://github.com/cdkcyxws/runrill/wiki/Jobs-zh)。
 
-[Source · Runrill](https://github.com/cdkcyxws/runrill/blob/v0.1.0rc2/src/runrill/_app.py) · [Redis](https://github.com/cdkcyxws/runrill/blob/v0.1.0rc2/src/runrill/_connection.py) · [生产部署](https://github.com/cdkcyxws/runrill/wiki/Deployment-zh)
+[Source · Runrill](https://github.com/cdkcyxws/runrill/blob/v0.1.0/src/runrill/_app.py) · [Redis](https://github.com/cdkcyxws/runrill/blob/v0.1.0/src/runrill/_connection.py) · [生产部署](https://github.com/cdkcyxws/runrill/wiki/Deployment-zh)

@@ -1,4 +1,4 @@
-**Runrill** · 0.1.0rc2
+**Runrill** · 0.1.0
 
 [English](https://github.com/cdkcyxws/runrill/wiki) · [简体中文](https://github.com/cdkcyxws/runrill/wiki/Home-zh)
 

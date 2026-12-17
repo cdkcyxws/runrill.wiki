@@ -2,7 +2,7 @@
 
 # Scheduler
 
-Runrill `0.1.0rc2` · Python API
+Runrill `0.1.0` · Python API
 
 A scheduler submits recurring jobs at fixed intervals or on a UTC cron schedule. A [Worker](https://github.com/cdkcyxws/runrill/wiki/Worker) executes them. For a single future submission, use `EnqueueOptions.delay` or `EnqueueOptions.run_at` with a worker. Those jobs need no recurring scheduler.
 

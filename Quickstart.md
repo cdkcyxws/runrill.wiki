@@ -2,17 +2,17 @@
 
 # Run your first job
 
-**Runrill 0.1.0rc2** · Python 3.11+ · Redis Streams · [PyPI](https://pypi.org/project/runrill/0.1.0rc2/)
+**Runrill 0.1.0** · Python 3.11+ · Redis Streams · [PyPI](https://pypi.org/project/runrill/0.1.0/)
 
 Use an empty directory, an activated virtual environment and a dedicated writable Redis instance. These guides use a local standalone Redis at `127.0.0.1:6379` (DB 0). For another endpoint, set `RUNRILL_REDIS_URL` in each terminal. The examples read this variable explicitly. Runrill does not read it for you.
 
-## 1 · Install the candidate
+## 1 · Install Runrill
 
 ```sh
-python -m pip install runrill==0.1.0rc2
+python -m pip install runrill
 ```
 
-The only direct runtime dependency is `redis>=8.1,<9`. Runrill does not install a Redis server. Keep the release pinned while you evaluate it.
+The only direct runtime dependency is `redis>=8.1,<9`. Runrill does not install a Redis server. To reproduce this guide with the same version, use `python -m pip install runrill==0.1.0`.
 
 ## 2 · Save as `quick.py`
 

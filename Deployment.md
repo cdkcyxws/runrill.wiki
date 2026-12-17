@@ -2,7 +2,7 @@
 
 # Deploying Runrill
 
-Runrill `0.1.0rc2` is a release candidate. Rehearse deployment, failover and recovery on an isolated Redis instance with the same topology, permissions and network paths you plan to use in production.
+Before deploying Runrill `0.1.0`, rehearse deployment, failover and recovery on an isolated Redis instance with the same topology, permissions and network paths you plan to use in production.
 
 ## Choose a Redis topology
 
@@ -57,6 +57,6 @@ For a partition change or incompatible data format, stop writes and drain delaye
 
 Keep the Redis endpoint, queue settings and task signatures compatible. Rehearse submissions and recovery with both versions on an isolated queue. Start a replacement, verify a complete job and request shutdown of the old worker. Wait for it to exit before removing it. Replace one group at a time and use the same sequence to roll back. Keep handlers available for all live jobs, including delayed jobs and retries.
 
-In `0.1.0rc2`, an old worker can read a message just before stopping and leave it pending without having started the task. Other workers can recover it when the pending entry has been idle long enough. This can take about 30 seconds with the default settings, plus polling and queue load. The newer worker requeues unstarted deliveries during shutdown and preserves active leases. It uses `XPENDING` and `XRANGE` to scan recovery candidates. It deletes an exited worker’s consumer record only when it has recorded the exit and the pending count is zero. Forced stops can still require waiting for a lease to expire. Keep `XAUTOCLAIM` permission while any `0.1.0rc2` worker can run, including during rollback.
+In `0.1.0rc2`, an old worker can read a message just before stopping and leave it pending without having started the task. Other workers can recover it when the pending entry has been idle long enough. This can take about 30 seconds with the default settings, plus polling and queue load. The `0.1.0` worker requeues unstarted deliveries during shutdown and preserves active leases. It uses `XPENDING` and `XRANGE` to scan recovery candidates. It deletes an exited worker’s consumer record only when it has recorded the exit and the pending count is zero. Forced stops can still require waiting for a lease to expire. Keep `XAUTOCLAIM` permission while any `0.1.0rc2` worker can run, including during rollback.
 
 [Worker lifecycle](https://github.com/cdkcyxws/runrill/wiki/Worker) · [CLI](https://github.com/cdkcyxws/runrill/wiki/CLI) · [Wiki home](https://github.com/cdkcyxws/runrill/wiki)

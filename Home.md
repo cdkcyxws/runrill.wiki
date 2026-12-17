@@ -2,7 +2,7 @@
 
 # Runrill · Async tasks with Redis Streams
 
-**0.1.0rc2** · Release candidate · Python 3.11+ · [PyPI](https://pypi.org/project/runrill/0.1.0rc2/) · [Source](https://github.com/cdkcyxws/runrill/tree/v0.1.0rc2)
+**0.1.0** · Stable release · Python 3.11+ · [PyPI](https://pypi.org/project/runrill/0.1.0/) · [Source](https://github.com/cdkcyxws/runrill/tree/v0.1.0)
 
 Runrill is a native `asyncio` task queue for long-running jobs on Redis Streams. Use a job ID to watch progress and read results across processes. Workers renew execution leases so a replacement can recover unfinished work after a crash. Delivery is at least once within the retained Redis dataset, so make external effects idempotent.
 
@@ -15,7 +15,7 @@ Runrill is a native `asyncio` task queue for long-running jobs on Redis Streams.
 
 ## Python API
 
-All 18 names below are exported by [`runrill`](https://github.com/cdkcyxws/runrill/blob/v0.1.0rc2/src/runrill/__init__.py).
+All 18 names below are exported by [`runrill`](https://github.com/cdkcyxws/runrill/blob/v0.1.0/src/runrill/__init__.py).
 
 |Reference|Public names|
 |---|---|

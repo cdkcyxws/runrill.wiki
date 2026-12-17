@@ -2,7 +2,7 @@
 
 # 命令行接口
 
-Runrill `0.1.0rc2` · CLI 参考
+Runrill `0.1.0` · CLI 参考
 
 安装后的 `runrill` 命令行入口和 Python 的 `runrill` 模块提供相同的五个子命令。先选一个子命令，再提供目标、位置参数和选项。顶层和各子命令均可用 `-h` 或 `--help` 查看文本帮助。完整操作步骤见[教程](https://github.com/cdkcyxws/runrill/wiki/Tutorial-zh)。
 

@@ -2,7 +2,7 @@
 
 # Delivery, failure and recovery
 
-Runrill `0.1.0rc2` provides **at-least-once delivery within the retained Redis dataset**. A job can run more than once if a worker loses its lease or crashes before committing the result. The queue cannot guarantee that an external operation happens exactly once.
+Runrill `0.1.0` provides **at-least-once delivery within the retained Redis dataset**. A job can run more than once if a worker loses its lease or crashes before committing the result. The queue cannot guarantee that an external operation happens exactly once.
 
 Consider a worker that sends a payment request and crashes after the provider accepts it. A replacement worker can see an unfinished job and send the request again. Give the payment provider a durable business identifier that stays the same across attempts and redrives. Record the outcome outside Redis so you can reconcile an uncertain response.
 
@@ -19,7 +19,7 @@ Jobs waiting for their first due time are `scheduled`. Jobs waiting after a retr
 
 ## Why an old worker cannot commit
 
-Stream delivery and execution ownership are separate. In `0.1.0rc2`, `XAUTOCLAIM` can move a pending entry to another consumer while the original worker still has a valid lease. The newer worker scans idle entries with `XPENDING` and reads them with `XRANGE` without transferring ownership during the scan. An idle pending entry alone is insufficient evidence that a job is abandoned.
+Stream delivery and execution ownership are separate. In `0.1.0rc2`, `XAUTOCLAIM` can move a pending entry to another consumer while the original worker still has a valid lease. The `0.1.0` worker scans idle entries with `XPENDING` and reads them with `XRANGE` without transferring ownership during the scan. An idle pending entry alone is insufficient evidence that a job is abandoned.
 
 Renewals, progress updates and completion must match the running job’s stream ID, generation, owner, token and fence. The lease must still be valid according to Redis time. Once the deadline passes, stale writes are rejected even before recovery runs. Progress updates after lease loss or a cancellation request raise `LeaseLost`.
 

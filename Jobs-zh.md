@@ -48,4 +48,4 @@
 
 `await app.redrive(job_id, *, idempotency_key) → Job[Any]` 要求父任务已失败、提供新的非空幂等键且本地已注册任务。新投递保留父编号与原输入。父任务仍为失败。失败父任务和重投键都还在保留期内时，重复同一修复请求返回同一子任务。Runrill 先读取父任务。父记录过期后，即使重投键仍存在，重投也会抛出 `JobNotFound`。
 
-[进阶教程](https://github.com/cdkcyxws/runrill/wiki/Advanced-zh) · [异常与原因码](https://github.com/cdkcyxws/runrill/wiki/Errors-zh) · [Source](https://github.com/cdkcyxws/runrill/blob/v0.1.0rc2/src/runrill/_app.py)
+[进阶教程](https://github.com/cdkcyxws/runrill/wiki/Advanced-zh) · [异常与原因码](https://github.com/cdkcyxws/runrill/wiki/Errors-zh) · [Source](https://github.com/cdkcyxws/runrill/blob/v0.1.0/src/runrill/_app.py)

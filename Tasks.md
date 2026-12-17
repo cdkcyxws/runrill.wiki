@@ -44,4 +44,4 @@ The same key, serialized request, parent ID and timing return the existing job w
 
 Use `None`, booleans, strings, integers, finite floats, lists and dictionaries with string keys. Convert dates, UUIDs, tuples inside data and custom objects yourself. Request envelope (name, args, kwargs) and result each have a 262144-byte maximum after compact UTF-8 encoding with sorted keys. Depth starts at 0 at the root and may not exceed 32, including the envelope. Invalid input raises `InvalidPayload`. An invalid return value fails the job.
 
-[Retries and recovery](https://github.com/cdkcyxws/runrill/wiki/Advanced) · [Job & progress](https://github.com/cdkcyxws/runrill/wiki/Jobs) · [Exceptions](https://github.com/cdkcyxws/runrill/wiki/Errors) · [Source](https://github.com/cdkcyxws/runrill/blob/v0.1.0rc2/src/runrill/_app.py)
+[Retries and recovery](https://github.com/cdkcyxws/runrill/wiki/Advanced) · [Job & progress](https://github.com/cdkcyxws/runrill/wiki/Jobs) · [Exceptions](https://github.com/cdkcyxws/runrill/wiki/Errors) · [Source](https://github.com/cdkcyxws/runrill/blob/v0.1.0/src/runrill/_app.py)

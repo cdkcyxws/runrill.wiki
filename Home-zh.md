@@ -2,7 +2,7 @@
 
 # Runrill · 基于 Redis Streams 的异步任务队列
 
-**0.1.0rc2** · 发行候选版 · Python 3.11+ · [PyPI](https://pypi.org/project/runrill/0.1.0rc2/) · [版本源码](https://github.com/cdkcyxws/runrill/tree/v0.1.0rc2)
+**0.1.0** · 正式版 · Python 3.11+ · [PyPI](https://pypi.org/project/runrill/0.1.0/) · [版本源码](https://github.com/cdkcyxws/runrill/tree/v0.1.0)
 
 Runrill 是基于 Redis Streams 的原生 `asyncio` 任务队列，适合需要跟踪进度的长任务。其他进程可凭任务编号订阅进度并读取结果。Worker 在执行时续租，崩溃后由接手的 Worker 回收未完成任务。在 Redis 数据集保留的前提下，队列采用至少一次投递，外部副作用需要业务幂等保护。
 
@@ -15,7 +15,7 @@ Runrill 是基于 Redis Streams 的原生 `asyncio` 任务队列，适合需要�
 
 ## Python API 索引
 
-以下 18 个名称均由 [`runrill`](https://github.com/cdkcyxws/runrill/blob/v0.1.0rc2/src/runrill/__init__.py) 导出。
+以下 18 个名称均由 [`runrill`](https://github.com/cdkcyxws/runrill/blob/v0.1.0/src/runrill/__init__.py) 导出。
 
 |参考页|公共名称|
 |---|---|

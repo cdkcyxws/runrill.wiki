@@ -2,7 +2,7 @@
 
 # Command-line interface
 
-Runrill `0.1.0rc2` · CLI reference
+Runrill `0.1.0` · CLI reference
 
 The installed `runrill` entry point and Python’s `runrill` module expose the same five subcommands. Select one subcommand, then supply its target, positional arguments and options. Use `-h` or `--help` at the top level or on a subcommand for text help. See the [tutorial](https://github.com/cdkcyxws/runrill/wiki/Tutorial) for a walkthrough.
 

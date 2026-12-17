@@ -2,17 +2,17 @@
 
 # 运行第一个任务
 
-**Runrill 0.1.0rc2** · Python 3.11+ · Redis Streams · [PyPI](https://pypi.org/project/runrill/0.1.0rc2/)
+**Runrill 0.1.0** · Python 3.11+ · Redis Streams · [PyPI](https://pypi.org/project/runrill/0.1.0/)
 
 请在空目录和已激活的虚拟环境中操作，准备可写的专用测试 Redis。教程默认使用本机 `127.0.0.1:6379` 的单机 Redis（DB 0）。使用其他地址时，请在每个终端中设置 `RUNRILL_REDIS_URL`。这是示例显式读取的变量，Runrill 不会自动读取。
 
-## 1 · 安装发行候选
+## 1 · 安装 Runrill
 
 ```sh
-python -m pip install runrill==0.1.0rc2
+python -m pip install runrill
 ```
 
-唯一直接运行依赖为 `redis>=8.1,<9`。需另行准备 Redis 服务。试用期间建议固定版本。
+唯一直接运行依赖为 `redis>=8.1,<9`。需另行准备 Redis 服务。若要使用与本文相同的版本，请运行 `python -m pip install runrill==0.1.0`。
 
 ## 2 · 保存为 `quick.py`
 

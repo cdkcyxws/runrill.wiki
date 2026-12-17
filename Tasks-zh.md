@@ -44,4 +44,4 @@
 
 仅支持 `None`、布尔值、字符串、整数、有限浮点数、列表和字符串键字典。日期、UUID、数据内的元组及自定义对象要先转换。请求整体（名称、位置和关键字参数）与返回值分别限制在按键排序、紧凑编码后的 262144 个 UTF-8 字节以内。根深度为 0，最深 32 层，包含请求外层。非法输入引发 `InvalidPayload`，非法返回值使任务失败。
 
-[进阶教程](https://github.com/cdkcyxws/runrill/wiki/Advanced-zh) · [任务状态与进度](https://github.com/cdkcyxws/runrill/wiki/Jobs-zh) · [异常与原因码](https://github.com/cdkcyxws/runrill/wiki/Errors-zh) · [Source](https://github.com/cdkcyxws/runrill/blob/v0.1.0rc2/src/runrill/_app.py)
+[进阶教程](https://github.com/cdkcyxws/runrill/wiki/Advanced-zh) · [任务状态与进度](https://github.com/cdkcyxws/runrill/wiki/Jobs-zh) · [异常与原因码](https://github.com/cdkcyxws/runrill/wiki/Errors-zh) · [Source](https://github.com/cdkcyxws/runrill/blob/v0.1.0/src/runrill/_app.py)
