@@ -5,7 +5,7 @@
 **Learn · 入门**
 
 - [Quickstart](https://github.com/cdkcyxws/runrill/wiki/Quickstart) · [快速开始](https://github.com/cdkcyxws/runrill/wiki/Quickstart-zh)
-- [First worker](https://github.com/cdkcyxws/runrill/wiki/Tutorial) · [基础教程](https://github.com/cdkcyxws/runrill/wiki/Tutorial-zh)
+- [Word frequency](https://github.com/cdkcyxws/runrill/wiki/Tutorial) · [跨进程统计词频](https://github.com/cdkcyxws/runrill/wiki/Tutorial-zh)
 - [Retries and recovery](https://github.com/cdkcyxws/runrill/wiki/Advanced) · [进阶教程](https://github.com/cdkcyxws/runrill/wiki/Advanced-zh)
 - [FastAPI](https://github.com/cdkcyxws/runrill/wiki/FastAPI) · [FastAPI 集成](https://github.com/cdkcyxws/runrill/wiki/FastAPI-zh)
 

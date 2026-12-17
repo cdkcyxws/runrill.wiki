@@ -9,7 +9,7 @@
 ## 1 · 安装发行候选
 
 ```sh
-python -m pip install --index-url https://pypi.org/simple/ "runrill==0.1.0rc2"
+python -m pip install runrill==0.1.0rc2
 ```
 
 唯一直接运行依赖为 `redis>=8.1,<9`。需另行准备 Redis 服务。试用期间建议固定版本。
@@ -54,4 +54,4 @@ python quick.py
 
 应依次输出 `queued` 和 `42`。生产者只负责投递，Worker 执行注册的协程并提交返回值。即使不报告进度也会自动完成。这里的超时只限制调用者等待结果的时间。
 
-随机命名空间能隔离每次运行，但 Redis 会保留队列元数据，请使用可丢弃的测试实例。跨进程时必须**共享**命名空间。下一步阅读 [基础教程](https://github.com/cdkcyxws/runrill/wiki/Tutorial-zh)，等待超时请参考 [常见问题与排障](https://github.com/cdkcyxws/runrill/wiki/Troubleshooting-zh)。
+随机命名空间能隔离每次运行，但 Redis 会保留队列元数据，请使用可丢弃的测试实例。跨进程时必须**共享**命名空间。下一步阅读[跨进程统计词频](https://github.com/cdkcyxws/runrill/wiki/Tutorial-zh)。等待超时请参考[常见问题与排障](https://github.com/cdkcyxws/runrill/wiki/Troubleshooting-zh)。

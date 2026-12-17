@@ -1,6 +1,6 @@
 [English](https://github.com/cdkcyxws/runrill/wiki/Tutorial) · [简体中文](https://github.com/cdkcyxws/runrill/wiki/Tutorial-zh)
 
-# 从投递到跨进程执行
+# 在独立 Worker 中统计词频
 
 先完成 [快速开始](https://github.com/cdkcyxws/runrill/wiki/Quickstart-zh)。所有终端使用同一目录、Python 环境和 Redis 地址。两个进程导入同一个模块，确保注册表、命名空间、队列和分区数一致。
 
@@ -9,19 +9,20 @@
 ```python
 import asyncio
 import os
+from collections import Counter
 
 from runrill import Runrill, Scheduler, TaskContext
 
 queue = Runrill(
     os.getenv("RUNRILL_REDIS_URL", "redis://127.0.0.1:6379/0"),
-    namespace="wiki_demo",
+    namespace=os.getenv("RUNRILL_DEMO_NAMESPACE", "wiki_demo"),
     queue="reports",
 )
 
 @queue.task(timeout=15)
-async def count(ctx: TaskContext, words: list[str]) -> dict:
+async def count(ctx: TaskContext, words: list[str]) -> dict[str, int]:
     await ctx.update_progress(25, "reading", stage="input")
-    result = {"words": len(words), "unique": len(set(words))}
+    result = dict(Counter(words))
     await ctx.update_progress(100, stage="done")
     return result
 
@@ -47,7 +48,7 @@ if __name__ == "__main__":
     asyncio.run(submit())
 ```
 
-首个参数标注了 `TaskContext`，由 Worker 注入，投递时只传单词列表。入口保护避免 CLI 创建子进程并导入模块时重复投递。
+首个参数标注了 `TaskContext`，由 Worker 注入，投递时只传单词列表。入口保护避免 CLI 创建子进程并导入模块时重复投递。如果设置 `RUNRILL_DEMO_NAMESPACE` 隔离多次运行，务必在所有终端使用同一个值。
 
 ## 2 · 在终端 A 启动消费者
 
@@ -63,7 +64,7 @@ python -m runrill worker demo:queue --concurrency 4
 python demo.py
 ```
 
-记下以 `reports.` 开头的编号。应依次看到修订号 1 和 2、进度 25% 和 100%，随后是 `{'unique': 2, 'words': 3}` 和 `succeeded`。即使订阅前任务已结束，仍能读取保留窗口中的事件。保存最后的修订号可恢复订阅。最终结果需单独查询。
+记下以 `reports.` 开头的编号。应依次看到修订号 1 和 2、进度 25% 和 100%，随后是 `{'rice': 1, 'tea': 2}` 和 `succeeded`。即使订阅前任务已结束，仍能读取保留窗口中的事件。保存最后的修订号可恢复订阅。最终结果需单独查询。
 
 ## 4 · 在终端 C 运行周期调度
 

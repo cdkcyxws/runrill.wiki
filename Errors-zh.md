@@ -36,5 +36,6 @@
 
 - 同步处理函数、上下文位置错误或签名绑定失败可抛出 `TypeError`。编号、时长、重试次数、进度、游标、分页无效或重投非失败任务可抛出 `ValueError`。
 - 等待产生的内置 `TimeoutError` 只影响本次等待。redis-py 的连接、认证、超时及响应错误可能直接传出，不属于 `RunrillError`。未收到响应不能证明写入失败。
+- `0.1.0rc2` 的 `job.result()` 可能持续重试被拒绝的凭据，最终抛出 `TimeoutError`。可用一次 `job.status()` 查询区分认证失败和任务尚未完成。新版的 `result()` 和 `watch()` 会传出认证和 ACL 权限错误，短暂断线仍会重试。Cluster 发现失败时，访问错误可能封装在 `RedisClusterException` 的异常链中。
 
 [命令行参考](https://github.com/cdkcyxws/runrill/wiki/CLI-zh) · [常见问题与排障](https://github.com/cdkcyxws/runrill/wiki/Troubleshooting-zh) · [Source](https://github.com/cdkcyxws/runrill/blob/v0.1.0rc2/src/runrill/_model.py)

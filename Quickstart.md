@@ -9,7 +9,7 @@ Use an empty directory, an activated virtual environment and a dedicated writabl
 ## 1 · Install the candidate
 
 ```sh
-python -m pip install --index-url https://pypi.org/simple/ "runrill==0.1.0rc2"
+python -m pip install runrill==0.1.0rc2
 ```
 
 The only direct runtime dependency is `redis>=8.1,<9`. Runrill does not install a Redis server. Keep the release pinned while you evaluate it.
@@ -54,4 +54,4 @@ python quick.py
 
 Expected output, in order, is `queued` and `42`. The producer only enqueues. The worker calls the registered coroutine and commits its return value. Success does not require a progress update. The timeout bounds this caller’s wait, not the running job.
 
-The random namespace keeps repeated runs independent. Redis retains queue metadata, so use a disposable instance. A separate worker needs a **shared** namespace. See [First worker](https://github.com/cdkcyxws/runrill/wiki/Tutorial) for a two-terminal setup or [FAQ & troubleshooting](https://github.com/cdkcyxws/runrill/wiki/Troubleshooting) if the result times out.
+The random namespace keeps repeated runs independent. Redis retains queue metadata, so use a disposable instance. A separate worker needs a **shared** namespace. See [Word frequency across processes](https://github.com/cdkcyxws/runrill/wiki/Tutorial) for a two-terminal setup or [FAQ & troubleshooting](https://github.com/cdkcyxws/runrill/wiki/Troubleshooting) if the result times out.

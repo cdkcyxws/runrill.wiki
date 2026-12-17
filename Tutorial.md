@@ -1,6 +1,6 @@
 [English](https://github.com/cdkcyxws/runrill/wiki/Tutorial) · [简体中文](https://github.com/cdkcyxws/runrill/wiki/Tutorial-zh)
 
-# From a request to a separate worker
+# Count word frequency in a separate worker
 
 Follow [Quickstart](https://github.com/cdkcyxws/runrill/wiki/Quickstart) first. Use the same directory, Python environment and Redis URL in every terminal. Here, both processes import one module so their registry, namespace, queue and partition count agree.
 
@@ -9,19 +9,20 @@ Follow [Quickstart](https://github.com/cdkcyxws/runrill/wiki/Quickstart) first. 
 ```python
 import asyncio
 import os
+from collections import Counter
 
 from runrill import Runrill, Scheduler, TaskContext
 
 queue = Runrill(
     os.getenv("RUNRILL_REDIS_URL", "redis://127.0.0.1:6379/0"),
-    namespace="wiki_demo",
+    namespace=os.getenv("RUNRILL_DEMO_NAMESPACE", "wiki_demo"),
     queue="reports",
 )
 
 @queue.task(timeout=15)
-async def count(ctx: TaskContext, words: list[str]) -> dict:
+async def count(ctx: TaskContext, words: list[str]) -> dict[str, int]:
     await ctx.update_progress(25, "reading", stage="input")
-    result = {"words": len(words), "unique": len(set(words))}
+    result = dict(Counter(words))
     await ctx.update_progress(100, stage="done")
     return result
 
@@ -47,7 +48,7 @@ if __name__ == "__main__":
     asyncio.run(submit())
 ```
 
-The first annotated argument is injected by the worker. Pass only the word list. The main guard keeps imports free of submissions, including when the CLI spawns children.
+The first annotated argument is injected by the worker. Pass only the word list. The main guard keeps imports free of submissions, including when the CLI spawns children. If you set `RUNRILL_DEMO_NAMESPACE` to isolate a run, use the same value in each terminal.
 
 ## 2 · Start the consumer in terminal A
 
@@ -63,7 +64,7 @@ Wait for the `started` event. Running from this directory makes `demo` importabl
 python demo.py
 ```
 
-Save the ID starting with `reports.`. Expect revisions 1 and 2 with 25% and 100%, then `{'unique': 2, 'words': 3}` and `succeeded`. A consumer may finish before the producer starts watching. Retained events still replay. Save the last revision to resume. Always check the result separately.
+Save the ID starting with `reports.`. Expect revisions 1 and 2 with 25% and 100%, then `{'rice': 1, 'tea': 2}` and `succeeded`. A consumer may finish before the producer starts watching. Retained events still replay. Save the last revision to resume. Always check the result separately.
 
 ## 4 · Add recurring work in terminal C
 

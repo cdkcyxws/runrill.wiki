@@ -36,5 +36,6 @@ Only `handler_error` and `timeout` consume the ordinary retry budget. Completed 
 
 - `TypeError` for a synchronous handler, incorrect context position or argument binding failure. `ValueError` for invalid IDs, time bounds, retry counts, progress, cursors, pagination or a nonfailed redrive parent.
 - Built-in `TimeoutError` from waiting is local. redis-py connection, authentication, timeout and response errors can propagate independently of `RunrillError`. A missing response is not proof that the write failed.
+- In `0.1.0rc2`, `job.result()` can keep retrying rejected credentials and eventually raise `TimeoutError`. A single `job.status()` read can help distinguish authentication failure from a job still in progress. The newer implementation propagates authentication and ACL failures encountered by `result()` or `watch()` and still retries transient disconnects. Cluster discovery can wrap the original access error in `RedisClusterException`.
 
 [CLI reference](https://github.com/cdkcyxws/runrill/wiki/CLI) · [FAQ & troubleshooting](https://github.com/cdkcyxws/runrill/wiki/Troubleshooting) · [Source](https://github.com/cdkcyxws/runrill/blob/v0.1.0rc2/src/runrill/_model.py)
